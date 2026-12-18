@@ -1,0 +1,32 @@
+name: Mac tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    env:
+      CLAUDE_CONFIG_DIR: ${{ github.workspace }}/../claude-config
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code@2.1.347
+      - run: claude --version
+      - name: Check the manifests
+        run: claude plugin validate .
+      - name: Run the tests
+        run: claude plugin test .
+      - name: Write the color codes to a stand-in terminal
+        run: python3 tests/pty_test.py
+      - name: Install it from this folder
+        run: |
+          claude plugin install tint --marketplace "${{ github.workspace }}"
+          claude plugin list

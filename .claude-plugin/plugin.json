@@ -1,0 +1,40 @@
+{
+  "name": "tint",
+  "displayName": "Tint by CruTek",
+  "version": "0.2.0",
+  "author": {
+    "name": "CruTek"
+  },
+  "license": "MIT",
+  "description": "Mac only. Tints the terminal background by how full the chat is, with small bars under the prompt: chat, plan limits, tokens and cost.",
+  "keywords": [
+    "usage",
+    "context",
+    "limits",
+    "background"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "chatFull": {
+      "type": "number",
+      "title": "Chat bar is full at (tokens)",
+      "description": "The chat size that reads 100%. If the model's own window is smaller, the window is used.",
+      "default": 500000,
+      "min": 10000
+    },
+    "redAbove": {
+      "type": "number",
+      "title": "Red above (tokens)",
+      "description": "Above this many tokens the background and the chat bar turn red.",
+      "default": 400000,
+      "min": 1000
+    },
+    "yellowFrom": {
+      "type": "number",
+      "title": "Yellow from (tokens)",
+      "description": "From this many tokens they turn yellow. Below it, green.",
+      "default": 300000,
+      "min": 1000
+    }
+  }
+}

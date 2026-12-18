@@ -1,0 +1,15 @@
+{
+  "name": "crutek-tint",
+  "description": "Tint for Claude Code, by CruTek. Mac only.",
+  "owner": {
+    "name": "CruTek"
+  },
+  "plugins": [
+    {
+      "name": "tint",
+      "source": "./",
+      "license": "MIT",
+      "description": "Mac only. The terminal background turns green, yellow or red by how full the chat is, with small bars under the prompt."
+    }
+  ]
+}
